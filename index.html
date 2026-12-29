@@ -269,7 +269,7 @@ body[data-placa=ia]:not([data-pagina=inicio]) #fundo{background-image:url(img/ia
 <div id="sat" aria-hidden="true"><img src="img/satelite.webp" alt="" width="447" height="221"><i></i></div>
 <div id="tela" aria-hidden="true"></div>
 <div id="som"><a href="https://soundcloud.com/raizescaboclas/cantos-da-floresta">Cantos da Floresta<br>Fonte: Raízes Caboclas</a></div>
-<script src="cena.js?v=1798556880"></script>
+<script src="cena.js?v=1798561314"></script>
 <script src="musica.js"></script>
 <script>
 {
@@ -504,8 +504,8 @@ const ABACUS = 'https://abacus.jasoncameron.dev/', ESPACO = 'jgsilva.org-site202
 const externo = !window.claude && /(^|\.)(jgsilva\.org|github\.io)$/.test(location.hostname);
 let externoOk = false;
 const pedir = async (acao, chave) => { const r = await fetch(ABACUS + acao + '/' + ESPACO + '/' + chave, { referrerPolicy: 'no-referrer' }); if (r.status === 404) return 0; if (!r.ok) throw new Error('contador ' + r.status); return Number((await r.json()).value) || 0; };
-// o serviço só aceita nomes de 3 a 64 letras: 'ia' precisa de um nome maior; ANTES guarda as visitas que ele recusou até a correção
-const CHAVE = { ia: 'amazonia-ia' }, ANTES = { ia: 10 };
+// o serviço só aceita nomes de 3 a 64 letras: 'ia' precisa de um nome maior; ANTES guarda os acessos do site anterior (estatística do Wix, 22/12/2021 a 28/12/2026) e, em 'ia', as 10 visitas recusadas até a correção
+const CHAVE = { ia: 'amazonia-ia' }, ANTES = {"inicio": 12700, "ia": 10, "afiliacoes": 350, "curriculo": 1272, "eureka": 649, "earthshot": 816, "cidades": 1284, "relatorios": 49, "projetos": 1267, "publicacoes": 1242, "palestras": 337, "ensino": 4651, "total": 24858};
 const contar = async (acao, p, vezes = 2) => { try { return (ANTES[p] || 0) + await pedir(acao, CHAVE[p] || p); } catch (erro) { if (vezes < 2 || acao === 'hit') throw erro; await new Promise((r) => setTimeout(r, 2500)); return contar(acao, p, vezes - 1); } };
 const registrarFora = (pag) => { fila = fila.then(async () => {
   const lidos = [], anota = (p, v) => { contagem[p] = v; lidos.push(p); }, falha = (p) => (erro) => console.warn('Contador indisponível em ' + p + ':', erro); // uma falha não apaga as outras seções
