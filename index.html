@@ -235,6 +235,15 @@ body{--nv:24,54,47;--nt:18,42,37}body:is([data-pagina=curriculo],[data-pagina=ci
 @media (max-width:760px){[data-pagina=ensino] .jg .fx{padding-top:54svh}[data-pagina=cidades] .jg .fx{padding-top:330px}}
 @media (min-width:701px) and (max-width:1020px) and (orientation:landscape){.jg .ha{align-self:center;gap:12px}.jg .ha h1{font-size:clamp(34px,9.5vh,60px)}.jg .ha>p{font-size:clamp(16px,2.3vw,22px)!important;max-width:36vw;margin:0}.jg .ha .bs{max-width:34vw}.jg .bs input{height:46px;font-size:17px}.jg .lu{top:11px}.jg .hg{padding-bottom:10px}.jg .dk ul{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:2px!important}.jg .dk .ic3{width:min(6.6vw,58px)!important;height:min(6.6vw,58px)!important}.jg .dk li{margin:0!important}.jg .dk li a{gap:3px;padding:0}.jg .dk li span{font-size:clamp(11.5px,1.52vw,14px)!important;line-height:1.1;letter-spacing:-.01em}}
 @media (min-width:701px) and (max-width:1020px) and (orientation:landscape){body[data-pagina=inicio] .jg{background:linear-gradient(90deg,rgba(18,42,37,.42) 0,rgba(18,42,37,.2) 30%,rgba(18,42,37,0) 40%),linear-gradient(0deg,rgba(18,42,37,.8) 0,rgba(18,42,37,.5) 22svh,rgba(18,42,37,0) 36svh)!important}.jg .bs input{padding-left:46px!important;padding-right:6px!important;font-size:clamp(14px,2vw,17px)!important}[data-pagina=ensino] .jg .fx{min-height:66svh!important}}
+body:not([data-pagina=inicio]) .jg main.esc{background:linear-gradient(180deg,rgba(var(--nt),0) calc(var(--claro,56vh) - 90px),rgba(var(--nt),.50) calc(var(--claro,56vh) + 6px),rgba(var(--nt),.70) calc(var(--claro,56vh) + 240px),rgba(var(--nt),.80) 100%)}
+.jg .fx::before{display:none!important}.jg .cp,body:not([data-pagina=inicio]) .jg footer{background:none!important}body:not([data-pagina=inicio]) .jg footer{background:rgba(var(--nt),.80)!important}
+.jg .fx,[data-pagina] .jg .fx{flex:none!important;display:block;min-height:0!important;margin-top:-64px!important;padding:calc(var(--claro,56vh) + 8px) 0 0!important}.jg .cp,[data-pagina] .jg .cp{flex:1 0 auto!important;min-height:0!important}
+.jg .ft{max-width:none!important;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 28px;align-items:center;justify-items:start}.jg .ft h1,[data-pagina] .jg .ft h1,.jg:lang(ja) .ft h1{font-size:clamp(30px,3.1vw,46px)!important;line-height:1.1;max-width:none!important;grid-column:1;text-wrap:balance}.jg .ft>p{grid-column:1;font-size:18px!important;max-width:none!important;line-height:1.3;margin:0}.jg .ft>.at{grid-column:2;grid-row:1/span 2;margin:0!important;justify-content:flex-end}
+.jg .cp>.w{padding-top:18px!important;gap:20px!important}
+@media (max-width:1100px){.jg .ft{grid-template-columns:minmax(0,1fr)}.jg .ft>.at{grid-column:1;grid-row:auto;margin-top:8px!important;justify-content:flex-start}}
+@media (max-width:760px){.jg .ft h1,[data-pagina] .jg .ft h1,.jg:lang(ja) .ft h1{font-size:31px!important}.jg .ft>p{font-size:17.5px!important}}
+body[data-placa=ia]:not([data-pagina=inicio]) #fundo{background-image:url(img/ia-parada.jpg)}
+@media (min-width:1101px) and (max-width:1500px){[data-pagina=cidades] .jg .ft h1{grid-column:1/-1}[data-pagina=cidades] .jg .ft>.at{grid-row:2}}
 </style>
 </head>
 <body data-pagina="inicio">
@@ -247,7 +256,7 @@ body{--nv:24,54,47;--nt:18,42,37}body:is([data-pagina=curriculo],[data-pagina=ci
 <div id="sat" aria-hidden="true"><img src="img/satelite.webp" alt="" width="447" height="221"><i></i></div>
 <div id="tela" aria-hidden="true"></div>
 <div id="som"><a href="https://soundcloud.com/raizescaboclas/cantos-da-floresta">Cantos da Floresta<br>Fonte: Raízes Caboclas</a></div>
-<script src="cena.js"></script>
+<script src="cena.js?v=1798503048"></script>
 <script src="musica.js"></script>
 <script>
 {
@@ -292,7 +301,7 @@ const mostrar = async () => {
   document.title = (alvo.pagina === 'inicio' ? '' : (t.h[alvo.pagina] || t.t[alvo.pagina]) + ', ') + 'Jonas Gomes da Silva';
   gravarLocal('jg-lingua', alvo.lingua);
   if (mudouPagina) { if (!primeira) scrollTo(0, 0); Cena.ir(alvo.pagina); registrar(alvo.pagina); }
-  legendas(); medirLivre(); setTimeout(medirLivre, 1100);
+  posicionar(); legendas(); medirLivre(); setTimeout(medirLivre, 1100);
   pintar();
 };
 addEventListener('hashchange', mostrar);
@@ -303,6 +312,17 @@ const legendas = () => { for (const e of site.querySelectorAll('figcaption,.vt,.
   let m = 0; for (let n = 1; n < 5; n++) { const s = 18 * L * (n > 1 ? n - .22 : .985) / w; if (s >= 15 && s <= 26 && (!m || Math.abs(s - 18) < Math.abs(m - 18))) m = Math.min(s, 21); }
   e.style.fontSize = (m || 18).toFixed(2) + 'px'; e.classList.toggle('cur', !m && e.matches('.vt')); if (!m) e.style.textAlignLast = 'left';
 } };
+
+// ---------- a paisagem fica livre: os textos começam na água, abaixo da margem
+const fundo = document.getElementById('fundo');
+const posicionar = () => {
+  if (atual.pagina === 'inicio') { fundo.style.cssText = ''; return; }
+  document.documentElement.style.setProperty('--claro', (Cena.claro?.() ?? Math.round(innerHeight * .66)) + 'px');
+  const e = Math.max(innerWidth / 1920, innerHeight * .5 / (1080 * .4), innerHeight * .5 / (1080 * .6)), f = Cena.fundo?.() ?? [1920 * e, 1080 * e, (innerWidth - 1920 * e) / 2, innerHeight * .5 - 648 * e]; fundo.style.cssText = f ? `background-size:${f[0]}px ${f[1]}px;background-position:${f[2]}px ${f[3]}px` : '';
+  subir();
+};
+const subir = () => { if (atual.pagina !== 'inicio') fundo.style.transform = `translateY(${-scrollY}px)`; };
+addEventListener('scroll', subir, { passive: true });
 
 // ---------- espaço livre: os animais nunca passam sobre palavras, fotos ou rostos
 const medirLivre = () => {
@@ -315,8 +335,7 @@ const medirLivre = () => {
   const m = R(site.querySelector(casa ? '.hg' : '.fx .w')), borda = Math.max(14, (L - (m ? Math.min(m[2] - m[0], L >= 1500 ? 1500 : 1280) : L)) / 2 + 20), teto = topo[3] + 4;
   let a, baixo = 0;
   if (casa) { const v = R(site.querySelector('.hg>.v')), x = Math.max(rosto ? rosto[0] + rosto[2] * 1.5 : L * .66, L * .6); a = { x, y: teto, w: L - x - 26, h: Math.max(60, (v ? v[1] : innerHeight * .5) - teto - 16) }; }
-  else { const dir = Math.max(...titulo.map((r) => r[2])); baixo = Math.min(...lista('.cp .w>*').map((r) => r[1]), innerHeight * .86); const base = baixo - 8;
-    a = largo ? { x: dir + 22, y: teto, w: L - Math.max(10, borda - 90) - dir - 22, h: base - teto } : { x: 14, y: teto, w: L - 28, h: Math.max(70, titulo[0][1] - teto - 10) }; }
+  else { baixo = Math.min(...titulo.map((r) => r[1]), Cena.claro?.() ?? innerHeight * .66); a = { x: 14, y: teto, w: L - 28, h: Math.max(70, baixo - teto - 6) }; }
   const sat = document.getElementById('sat'), cid = atual.pagina === 'cidades', lw = largo ? 126 : 92; if (cid) { a.y += lw * .5 + 12; a.h -= lw * .5 + 12; }
   Cena.area(a, zonas);
   if (cid) { // o satélite cruza a faixa mais larga de céu sem palavras
@@ -326,7 +345,7 @@ const medirLivre = () => {
   } else sat.classList.remove('ve');
 };
 let espera = 0;
-addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { legendas(); medirLivre(); }, 120); });
+addEventListener('resize', () => { clearTimeout(espera); espera = setTimeout(() => { posicionar(); legendas(); medirLivre(); }, 120); });
 document.fonts?.ready.then(() => atual.pagina && (legendas(), medirLivre()));
 
 // ---------- profundidade: cartões que acompanham o ponteiro
