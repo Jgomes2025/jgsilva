@@ -37,8 +37,8 @@ const Cena = (() => {
       rota = b && b.L > .35 * T ? { ...rota, y: b.y, x0: b.a, x1: b.z, cheia: false, zm: F } : { ...rota, x0: 0, x1: 0, cheia: false, zm: F, seca: true }; }
   };
   let cobraX = -1e5, cobraA = 0, PELE = null; const cobraL = () => 2.4 * T; // comprimento da cobra grande: mais que o dobro do jacaré
-  const cobra = (t, lum) => { if (icone !== 'jacare' || !livre || fotografa || corpo.dataset.pagina !== 'curriculo') return; if (!PELE) { PELE = []; Promise.all(['pele', 'relevo'].map((k) => imagem(`img/cobra-${k}.webp`))).then((I) => { PELE = I.map((i) => textura(i, true)); }).catch(() => {}); }
-    const L = cobraL(), y = cen1[1] + .028 * T - rolagem(); if (!PELE.length || cobraX < -20 || cobraX > W + L || y < -80 || y > H + 80) return; const op = limita((tempo - chegou) / 1.6, 0, 1); noPalco(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); tx(...PELE);
+  const cobra = (t, lum) => { if (icone !== 'jacare' || !livre || fotografa || corpo.dataset.pagina !== 'curriculo') return; if (!PELE) { PELE = []; Promise.all(['pele', 'relevo'].map((k) => imagem(`img/cobra-${k}.webp`))).then((I) => { PELE = I.map((i) => textura(i, true)); if (parado) desenhar(tempo, 0); }).catch(() => {}); }
+    if (parado && cobraX < -9e4) nadar(); const L = cobraL(), y = cen1[1] + .028 * T - rolagem(); if (!PELE.length || cobraX < -20 || cobraX > W + L || y < -80 || y > H + 80) return; const op = parado ? 1 : limita((tempo - chegou) / 1.6, 0, 1); noPalco(); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); tx(...PELE);
     for (const modo of [0, 1, 2]) { liga(PG.cobra, { C: 0, S: 1, tam: [W, H], cb: [cobraX, y, L], an: cobraA, modo, t: t % 900, op, ...lum }); gl.bindVertexArray(vazio); gl.drawArrays(gl.TRIANGLES, 0, 230 * 30 * 6); } gl.disable(gl.BLEND); };
   const nadar = () => {
     if (CRUZA[icone] && rota && !fotografa) { const [vv, , c] = CRUZA[icone], hl = c * T, A = rota.cheia ? -hl * 1.1 : icone === 'arraia' ? rota.x0 : rota.x0 + hl * .95, raia = icone === 'arraia', Z1 = raia ? rota.x1 || 0 : W + hl * 1.15, L = raia ? max(1, Z1 - A) : max(T, Z1 - A), v = raia ? max(.12 * T, L / 26) : max(vv * T, L / 24), P = L / v + 1.3, u = tn % P; let x = A + v * min(u, L / v), s = max(rota.cheia ? 0 : 1 - suave(.1, 1.7, u), raia ? (rota.seca ? 1 : suave(Z1 - Math.min(.5 * T, L * .22), Z1, x)) : 0), y = rota.y, z = rota.zm, r = 0;
@@ -297,8 +297,8 @@ float cl=(bv*.42*(.6+.5*n)+on*.55+jt*.40*(.7+.5*n))*fim,es=(jt*.45+.20*exp(-D*70
 vec3 N=normalize(nn);if(modo<1.5&&ps.z>0.)discard;vec3 Np=N;float fr=modo<1.5?dot(vec3(N.xy,-N.z),V):dot(N,V);if(fr<=0.)discard;
 vec2 g=vec2(uv.x,fract(uv.y));vec2 dx=dFdx(uv),dy=dFdy(uv);vec3 c=textureGrad(C,g,dx,dy).rgb,e=textureGrad(S,g,dx,dy).rgb;c*=c;
 vec3 T=normalize(cross(vec3(0.,1.,.001),N)),B=cross(N,T);N=normalize(N+(e.r-.5)*T*.9-(e.g-.5)*B*.9);
-vec3 M=normalize(vec3(-.25,-.30,.92)),H=normalize(M+V);float df=max(dot(N,M)*.75+.25,0.),am=.42+.58*(N.z*.5+.5),sp=pow(max(dot(N,H),0.),46.)*.9+pow(max(dot(N,H),0.),9.)*.16,fl=pow(1.-clamp(dot(N,V),0.,1.),4.);
-vec3 A=mix(kc,vec3(dot(kc,vec3(.34))),.55),K=mix(ks,vec3(dot(ks,vec3(.36))),.30);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.92);vec3 k=c*c*.30*(A*2.4+K*4.)+c*(A*1.15*am+K*2.35*df+.015)+(K*2.3+hor*.55)*sp*(.35+.65*e.b)+hor*.30*fl;
+vec3 M=normalize(vec3(-.25,-.30,.92)),H=normalize(M+V);float df=max(dot(N,M)*.75+.25,0.),am=.42+.58*(N.z*.5+.5),sp=pow(max(dot(N,H),0.),46.)*.9+pow(max(dot(N,H),0.),9.)*.09,fl=pow(1.-clamp(dot(N,V),0.,1.),4.);
+vec3 A=mix(kc,vec3(dot(kc,vec3(.34))),.55),K=mix(ks,vec3(dot(ks,vec3(.36))),.30);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.92);vec3 k=c*c*.30*(A*2.4+K*4.)+c*(A*1.15*am+K*2.35*df+.015)+(K*1.7+hor*.45)*sp*(.35+.65*e.b)+hor*.30*fl;
 if(modo>1.5&&vs<.03){float q=length(vec2((uv.x-.0165)/.0026,(abs(fract(uv.y)-.25)*360.-55.)/15.));k+=vec3(.75,.26,.03)*exp(-q*q*1.1)*smoothstep(.30,.62,q+.0)*(.55+.2*sin(t*1.3));}
 float al=smoothstep(.02,.30,fr);if(modo<1.5){al*=.40*exp(ps.z*14.)*(.75+.35*sin(ps.x*160.+t*2.2+ps.y*300.));k*=vec3(.55,.70,.72);}
 else{float h=ps.z+.0012*sin((ps.x+an)*170.+t*2.6);float a=smoothstep(-.0006,.0010,h);k=mix(k*vec3(.30,.44,.44)+nev.rgb*.10,k,a);al*=mix(.42*exp(h*70.),1.,a);k+=(hor*.6+.15)*exp(-pow((h-.0004)/.0009,2.))*.38*step(.02,vs);}
