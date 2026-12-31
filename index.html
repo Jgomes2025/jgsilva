@@ -272,7 +272,7 @@ body:not([data-pagina=inicio]) .jg main.esc{background:linear-gradient(180deg,rg
 <div id="sat" aria-hidden="true"><img src="img/satelite.webp" alt="" width="447" height="221"><i></i></div>
 <div id="tela" aria-hidden="true"></div>
 <div id="som"><a href="https://soundcloud.com/raizescaboclas/cantos-da-floresta">Cantos da Floresta<br>Fonte: Raízes Caboclas</a></div>
-<script src="cena.js?v=1798678564"></script>
+<script src="cena.js?v=1798682146"></script>
 <script src="musica.js"></script>
 <script>
 {
@@ -295,7 +295,7 @@ const rota = () => {
 };
 const carregar = async (l) => {
   if (!textos[l]) {
-    const r = await fetch('paginas/' + l + '.json?v=1798678564');
+    const r = await fetch('paginas/' + l + '.json?v=1798682146');
     if (!r.ok) throw new Error('Falha ao carregar o idioma ' + l);
     textos[l] = await r.json();
   }
