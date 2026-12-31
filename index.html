@@ -258,6 +258,17 @@ body:not([data-pagina=inicio]) .jg main.esc{background:linear-gradient(180deg,rg
 @media (max-width:345px){body[data-pagina=inicio] .jg .ha h1{font-size:21px!important}body[data-pagina=inicio] .jg .lgs a{min-width:32px!important;padding:0 3px!important}}
 
 @media (min-width:1101px) and (max-width:1500px){[data-pagina=cidades] .jg .ft h1{grid-column:1/-1}[data-pagina=cidades] .jg .ft>.at{grid-row:2}}
+/* ---------- acessos por cidade e pais */
+.jg:has(.gab.loc) .ft>p{display:none}
+.jg .gab{display:grid;gap:18px}.jg .abs{display:flex;flex-wrap:wrap;gap:10px}.jg .abs button,.jg .gpe button{font:inherit;font-size:18px;font-weight:600;line-height:1.1;color:#E9F5EF;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:rgba(6,27,22,.62);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);cursor:pointer;white-space:nowrap}.jg .abs button:hover,.jg .gpe button:hover{background:#17463A}.jg .abs button[aria-pressed=true]{background:#FFDC9A;color:#1D1404;box-shadow:none}
+.jg .glo{display:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.12fr);gap:14px 44px;align-items:start}.jg .gab.loc .glo{display:grid}.jg .gab.loc .gx{display:none}
+.jg .glo h2{font-size:21px;margin:0 0 8px;display:flex;justify-content:space-between;gap:12px}.jg .glo h2 b{color:#FFDC9A;font-variant-numeric:tabular-nums}
+.jg .glo .bl{gap:2px}.jg .glo .bl li{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;gap:12px;min-height:31px;font-size:18px}.jg .glo .bl b{min-width:52px}.jg .glo .ln{font-weight:600;overflow-wrap:anywhere}.jg .glo .ln small{font-size:14.5px;font-weight:500;color:#B9D6CA;margin-left:4px}.jg .glo .br{height:8px}.jg .glo .lf{color:#B9D6CA}
+.jg .mm0{width:100%;height:auto;display:block;overflow:visible;align-self:center}.jg .mm0 path{fill:none;stroke:rgba(190,232,220,.5);stroke-width:3.7;stroke-linecap:round}.jg .mm0 circle{fill:#FFDC9A}.jg .mm0 .hl{fill:rgba(255,196,96,.26)}
+.jg .gpe{grid-column:1/-1;display:flex;align-items:center;gap:20px}.jg .gpe .nt{font-size:15.5px;max-width:90ch}.jg .glo.td .bl{align-content:start;max-height:min(calc(56svh/var(--k,1)),520px);overflow-y:auto;overscroll-behavior:contain;padding-right:12px;scrollbar-width:thin;scrollbar-color:#FFDC9A transparent}.jg .glo .bl .br{grid-column:auto!important;grid-row:auto!important}
+.jg:lang(ja) .abs button,.jg:lang(ja) .gpe button{font-size:15.5px}.jg:lang(ja) .glo .bl li{font-size:15.5px}.jg:lang(ja) .glo h2{font-size:18px}.jg:lang(ja) .gpe .nt{font-size:14px;line-height:1.6}
+@media (max-width:1100px){.jg .glo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 32px}.jg .mm0{grid-column:1/-1}}
+@media (max-width:640px){.jg .glo{grid-template-columns:minmax(0,1fr)}.jg .abs button{font-size:16.5px;padding:0 14px;min-height:46px}.jg .gpe{flex-direction:column;align-items:flex-start;gap:12px}.jg .gpe button{min-height:46px}}
 .jg{--tec:#7FF0DD}.jg .nic a svg{color:#FFE3AC;width:26px;height:26px;stroke-width:1.45}.jg .mp a svg,.jg .tt ~ * svg{color:#FFD98A}.jg .ic3,.jg .pad{--tec:#8CFFE4}.jg .rc summary svg{color:#FFE3AC}.jg .rc[open] summary svg{color:#0A2A21;--tec:#0A4A3C}@media (min-width:1281px){.jg .hm .rcp{left:auto!important;right:0!important}}@media (min-width:761px) and (max-width:1280px){.jg .hm .rcp{position:fixed!important;left:auto!important;right:16px!important;top:auto!important;bottom:16px!important;width:440px!important;max-height:76svh;overflow:auto}}.jg,#som,#partilha{zoom:var(--k,1)}.jg .tt0 b{font-size:32px;letter-spacing:-.01em}.jg .tt0{font-size:15px}
 </style>
 </head>
@@ -272,7 +283,7 @@ body:not([data-pagina=inicio]) .jg main.esc{background:linear-gradient(180deg,rg
 <div id="sat" aria-hidden="true"><img src="img/satelite.webp" alt="" width="447" height="221"><i></i></div>
 <div id="tela" aria-hidden="true"></div>
 <div id="som"><a href="https://soundcloud.com/raizescaboclas/cantos-da-floresta">Cantos da Floresta<br>Fonte: Raízes Caboclas</a></div>
-<script src="cena.js?v=1798682146"></script>
+<script src="cena.js?v=1798729514"></script>
 <script src="musica.js"></script>
 <script>
 {
@@ -295,7 +306,7 @@ const rota = () => {
 };
 const carregar = async (l) => {
   if (!textos[l]) {
-    const r = await fetch('paginas/' + l + '.json?v=1798682146');
+    const r = await fetch('paginas/' + l + '.json?v=1798729514');
     if (!r.ok) throw new Error('Falha ao carregar o idioma ' + l);
     textos[l] = await r.json();
   }
@@ -319,6 +330,7 @@ const mostrar = async () => {
   if (mudouPagina) { if (!primeira) scrollTo(0, 0); Cena.ir(alvo.pagina); registrar(alvo.pagina); }
   caber(); posicionar(); legendas(); medirLivre(); setTimeout(medirLivre, 1100);
   pintar();
+  if (alvo.pagina === 'acessos' && abaLocais) abrirLocais(true);
 };
 addEventListener('hashchange', mostrar);
 
@@ -508,7 +520,10 @@ const lerNavegador = () => { try { return JSON.parse(lerLocal('jg-acessos')) || 
 const ABACUS = 'https://abacus.jasoncameron.dev/', ESPACO = 'jgsilva.org-site2027';
 const externo = !window.claude && /(^|\.)(jgsilva\.org|github\.io)$/.test(location.hostname);
 let externoOk = false;
-const pedir = async (acao, chave) => { const r = await fetch(ABACUS + acao + '/' + ESPACO + '/' + chave, { referrerPolicy: 'no-referrer' }); if (r.status === 404) return 0; if (!r.ok) throw new Error('contador ' + r.status); return Number((await r.json()).value) || 0; };
+// o serviço aceita 30 pedidos seguidos e depois 3 por segundo
+let saldo = 26, ultimo = Date.now();
+const vez = async () => { for (;;) { const a = Date.now(); saldo = Math.min(26, saldo + (a - ultimo) / 370); ultimo = a; if (saldo >= 1) { saldo--; return; } await new Promise((r) => setTimeout(r, 380)); } };
+const pedir = async (acao, chave) => { await vez(); const r = await fetch(ABACUS + acao + '/' + ESPACO + '/' + chave, { referrerPolicy: 'no-referrer' }); if (r.status === 404) return 0; if (!r.ok) throw new Error('contador ' + r.status); return Number((await r.json()).value) || 0; };
 // o serviço só aceita nomes de 3 a 64 letras: 'ia' precisa de um nome maior; ANTES guarda os acessos do site anterior (estatística do Wix, 22/12/2021 a 28/12/2026) e, em 'ia', as 10 visitas recusadas até a correção
 const CHAVE = { ia: 'amazonia-ia' }, ANTES = {"inicio": 12700, "ia": 10, "afiliacoes": 350, "curriculo": 1272, "eureka": 649, "earthshot": 816, "cidades": 1284, "relatorios": 49, "projetos": 1267, "publicacoes": 1242, "palestras": 337, "ensino": 4651, "total": 24617};
 const contar = async (acao, p, vezes = 2) => { try { return (ANTES[p] || 0) + await pedir(acao, CHAVE[p] || p); } catch (erro) { if (vezes < 2 || acao === 'hit') throw erro; await new Promise((r) => setTimeout(r, 2500)); return contar(acao, p, vezes - 1); } };
@@ -519,9 +534,91 @@ const registrarFora = (pag) => { fila = fila.then(async () => {
   if (pag === 'acessos') await Promise.all(PAGINAS.filter((p) => p !== pag).map((p) => contar('get', p).then((v) => { anota(p, v); pintar(); }, falha(p))));
   if (lidos.length) gravarLocal('jg-acessos', JSON.stringify(contagem)); pintar();
 }); };
+// ---------- visitas por país e cidade: só a soma é guardada, nunca o endereço de quem visita
+let Lug = null, novos = {}, locaisLidos = false, lendoLocais = null;
+const base36 = (cc) => parseInt(cc, 36), deBase36 = (n) => n.toString(36).toUpperCase();
+const semAcento = (t) => String(t || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const buscarJson = async (u, ms = 8000) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(u, { signal: c.signal, referrerPolicy: 'no-referrer' }); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.json(); } finally { clearTimeout(t); } };
+const lerLugares = () => (Lug ||= buscarJson('geo/lugares.json', 20000).catch((erro) => { Lug = null; throw erro; }));
+const lerSessao = (k) => { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } }, gravarSessao = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* sem armazenamento */ } };
+let ondeEsta = null;
+const lugarDaVisita = () => (ondeEsta ||= (async () => {
+  const g0 = lerSessao('jg-lugar'); if (g0) return g0;
+  if (navigator.globalPrivacyControl) return {};
+  const g = await buscarJson('https://get.geojs.io/v1/ip/geo.json'), cc = String(g.country_code || '').toUpperCase(), la = Number(g.latitude), lo = Number(g.longitude), l = {};
+  if (/^[A-Z]{2}$/.test(cc)) l.p = cc;
+  if (l.p && g.city) {
+    const nome = semAcento(g.city), perto = (a, b) => Math.hypot(a - la, (b - lo) * Math.cos(la * Math.PI / 180)), d = await lerLugares();
+    const c = d.c.find((x) => x[2] === cc && semAcento(x[1]) === nome && (x.length < 6 || perto(x[4], x[5]) < 1.2));
+    if (c) l.c = c[0]; else {
+      const t = await buscarJson('geo/' + cc.toLowerCase() + '.json', 20000).catch(() => []);
+      const k = t.filter((x) => perto(x[2], x[3]) < 1.2), e = k.find((x) => semAcento(x[1]) === nome) || k.map((x) => [perto(x[2], x[3]), x]).filter((x) => x[0] < .25).sort((x, y) => x[0] - y[0])[0]?.[1];
+      if (e) l.c = e[0];
+    }
+  }
+  gravarSessao('jg-lugar', l); return l;
+})().catch((erro) => { console.warn('Lugar da visita não identificado:', erro); ondeEsta = null; return {}; }));
+// na primeira visita de um lugar, ele entra numa lista numerada; o painel lê essa lista
+const somarLugar = async (chave, lista, valor) => { if (await pedir('hit', chave) !== 1) return; const n = await pedir('hit', lista); await vez(); await fetch(ABACUS + 'create/' + ESPACO + '/' + lista + '-' + n + '?initializer=' + valor, { referrerPolicy: 'no-referrer' }); };
+let filaLugar = Promise.resolve();
+const registrarLugar = () => { filaLugar = filaLugar.then(async () => {
+  const l = await lugarDaVisita();
+  if (l.p) await somarLugar('pais-' + l.p.toLowerCase(), 'lista-paises', base36(l.p));
+  if (l.c) await somarLugar('cidade-' + l.c, 'lista-cidades', l.c);
+}).catch((erro) => console.warn('Lugar não somado:', erro)); return filaLugar; };
+const lerLocais = () => (lendoLocais ||= (async () => {
+  await null;
+  try {
+    const cheia = JSON.parse(lerLocal('jg-locais') || '{}'), vagas = cheia.v || {}; novos = cheia.n || {}; pintarLocais();
+    const tentar = (acao, k) => pedir(acao, k).catch(async () => { await new Promise((r) => setTimeout(r, 3000)); return pedir(acao, k); });
+    for (const [lista, tipo] of [['lista-paises', 'p'], ['lista-cidades', 'c']]) {
+      const n = await tentar('get', lista);
+      await Promise.all(Array.from({ length: n }, (_, i) => lista + '-' + (i + 1)).map(async (k) => {
+        const v = vagas[k] ||= await tentar('get', k); if (!v) { delete vagas[k]; return; }
+        const id = tipo === 'p' ? deBase36(v) : String(v);
+        novos[tipo + id] = await tentar('get', tipo === 'p' ? 'pais-' + id.toLowerCase() : 'cidade-' + id); pintarLocais();
+      }));
+    }
+    // cidades que não estavam no histórico: o nome vem da tabela do país
+    const d = await lerLugares(), sem = Object.keys(novos).filter((k) => k[0] === 'c' && !d.c.some((x) => 'c' + x[0] === k) && !(cheia.x || {})[k]);
+    cheia.x ||= {};
+    if (sem.length) for (const p of Object.keys(novos).filter((k) => k[0] === 'p')) { if (sem.every((k) => cheia.x[k])) break; const t = await buscarJson('geo/' + p.slice(1).toLowerCase() + '.json', 20000).catch(() => []); for (const x of t) if (sem.includes('c' + x[0])) cheia.x['c' + x[0]] = [x[0], x[1], p.slice(1), 0, x[2], x[3]]; }
+    novas = cheia.x; locaisLidos = true; gravarLocal('jg-locais', JSON.stringify({ v: vagas, n: novos, x: cheia.x }));
+  } catch (erro) { console.warn('Lugares indisponíveis:', erro); }
+  lendoLocais = null; pintarLocais();
+})());
+let novas = {}, todosLocais = false, abaLocais = false;
+const pintarLocais = async () => {
+  const cx = site.querySelector('[data-locais]'); if (!cx || !abaLocais) return;
+  let d; try { d = await lerLugares(); } catch { return; }
+  if (!cx.isConnected) return;
+  const lg = LINGUAS[atual.lingua], qual = { pt: 0, en: 1, ja: 2, es: 3 }[atual.lingua], esc = (t) => String(t).replace(/[&<>"]/g, (c) => '&#' + c.charCodeAt(0) + ';');
+  let nomes = null; try { nomes = new Intl.DisplayNames([lg], { type: 'region' }); } catch { /* navegador antigo: mostra a sigla */ }
+  const pais = (c) => { try { return nomes?.of(c) || c; } catch { return c; } }, cidade = (n) => d.n[n]?.[qual] || n;
+  const P = { ...d.p }; for (const k in novos) if (k[0] === 'p') P[k.slice(1)] = (P[k.slice(1)] || 0) + novos[k];
+  const C = new Map(d.c.map((x) => [String(x[0]), [...x]])); for (const k in novos) if (k[0] === 'c') { const x = C.get(k.slice(1)) || (novas[k] && [...novas[k]]); if (x) { x[3] += novos[k]; C.set(k.slice(1), x); } }
+  const lp = Object.entries(P).sort((a, b) => b[1] - a[1]), lc = [...C.values()].sort((a, b) => b[3] - a[3]), LIM = 8;
+  const linha = (nome, n, m, x = '') => `<li><span class="ln">${esc(nome)}${x ? ` <small>${esc(x)}</small>` : ''}</span><span class="br"><i style="width:${Math.max(1, n / m * 100)}%"></i></span><b>${numero(n)}</b></li>`;
+  const total = Math.max(externo && contagem.total ? contagem.total : 0, d.t), resto = (l, f) => Math.max(0, total - l.reduce((s, x) => s + f(x), 0));
+  const falta = (n) => (todosLocais && n ? `<li class="lf"><span class="ln">${esc(cx.dataset.sem)}</span><span></span><b>${numero(n)}</b></li>` : '');
+  cx.querySelector('[data-lp]').innerHTML = (todosLocais ? lp : lp.slice(0, LIM)).map(([c, n]) => linha(pais(c), n, lp[0][1])).join('') + falta(resto(lp, (x) => x[1]));
+  cx.querySelector('[data-lc]').innerHTML = (todosLocais ? lc : lc.slice(0, LIM)).map((x) => linha(cidade(x[1]), x[3], lc[0][3], pais(x[2]))).join('') + falta(resto(lc, (x) => x[3]));
+  cx.querySelector('[data-np]').textContent = numero(lp.length); cx.querySelector('[data-nc]').textContent = numero(lc.length);
+  cx.classList.toggle('td', todosLocais);
+  const bt = cx.querySelector('[data-tudo]'); bt.textContent = todosLocais ? cx.dataset.menos : cx.dataset.mais; bt.setAttribute('aria-expanded', todosLocais);
+  const pt = lc.filter((x) => x.length > 5).reverse().map((x) => { const r = 2.2 + 2.6 * Math.log10(x[3] + 1), X = ((x[5] + 180) / .36).toFixed(1), Y = ((80 - x[4]) * 2.9).toFixed(1); return `<g><title>${esc(cidade(x[1]))}, ${esc(pais(x[2]))}: ${numero(x[3])}</title><circle class="hl" cx="${X}" cy="${Y}" r="${(r * 2.1).toFixed(1)}"></circle><circle cx="${X}" cy="${Y}" r="${(r * .62).toFixed(1)}"></circle></g>`; }).join('');
+  cx.querySelector('[data-mp]').innerHTML = `<path d="${d.m}"></path>${pt}`;
+};
+const abrirLocais = (sim) => {
+  abaLocais = sim; const g = site.querySelector('.gab'); if (!g) return;
+  for (const b of g.querySelectorAll('[data-aba]')) b.setAttribute('aria-pressed', (b.dataset.aba === 'l') === sim);
+  g.classList.toggle('loc', sim); if (sim) { pintarLocais(); if (externo && !locaisLidos) filaLugar.then(lerLocais); }
+  caber(); posicionar(); medirLivre();
+};
+document.addEventListener('click', (e) => { const a = e.target.closest?.('[data-aba]'); if (a) abrirLocais(a.dataset.aba === 'l'); else if (e.target.closest?.('[data-tudo]')) { todosLocais = !todosLocais; pintarLocais(); } });
 const registrar = (pag) => {
   if (!pronto) { pendentes.push(pag); return; }
-  if (externo) { registrarFora(pag); return; }
+  if (externo) { registrarFora(pag); fila.then(registrarLugar); locaisLidos = false; return; }
   if (!banco) {
     contagem = somar(lerNavegador(), pag);
     gravarLocal('jg-acessos', JSON.stringify(contagem));
